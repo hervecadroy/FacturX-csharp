@@ -508,7 +508,7 @@ namespace FacturX
                     _writeOptionalAmount(_Writer, "cbc", "TaxAmount", tax.TaxAmount, forceCurrency: true);
 
                     _Writer.WriteStartElement("cac", "TaxCategory");
-                    _Writer.WriteElementString("cbc", "ID", tax.CategoryCode.ToString());
+                    _Writer.WriteElementString("cbc", "ID", tax.CategoryCode.EnumToString());
 
                     if (tax.CategoryCode != TaxCategoryCodes.O) // BR-O-05
                     {
@@ -631,7 +631,7 @@ namespace FacturX
             }
 
             _Writer.WriteStartElement("cac", "TaxCategory");
-            _Writer.WriteElementString("cbc", "ID", tradeAllowanceCharge.Tax.CategoryCode.ToString());
+            _Writer.WriteElementString("cbc", "ID", tradeAllowanceCharge.Tax.CategoryCode.EnumToString());
             if (tradeAllowanceCharge.Tax?.Percent != null)
             {
                 _Writer.WriteElementString("cbc", "Percent", _formatDecimal(tradeAllowanceCharge.Tax.Percent));

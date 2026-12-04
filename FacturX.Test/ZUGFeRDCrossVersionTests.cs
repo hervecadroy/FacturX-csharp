@@ -85,6 +85,23 @@ namespace FacturX.Test
 
 
         [TestMethod]
+        public void TestOriginTradeCountryWritesCodeValue()
+        {
+            InvoiceDescriptor desc = this._InvoiceProvider.CreateInvoice();
+            desc.TradeLineItems[0].OriginTradeCountry = CountryCodes._1A;
+
+            string xml = _saveToString(desc, FacturXVersion.Version23, Profile.Extended);
+
+            StringAssert.Contains(xml, ">1A<");
+            Assert.DoesNotContain("_1A", xml);
+
+            using MemoryStream stream = new(Encoding.UTF8.GetBytes(xml));
+            InvoiceDescriptor loadedInvoice = InvoiceDescriptor.Load(stream);
+            Assert.AreEqual(CountryCodes._1A, loadedInvoice.TradeLineItems[0].OriginTradeCountry);
+        } // !TestOriginTradeCountryWritesCodeValue()
+
+
+        [TestMethod]
         [DataRow(FacturXVersion.Version20)]
         [DataRow(FacturXVersion.Version23)]
         public void TestLineStatusReasonCodeWithoutStatusCode(FacturXVersion version)
