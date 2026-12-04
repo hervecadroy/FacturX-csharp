@@ -74,6 +74,17 @@ namespace FacturX.Test
 
 
         [TestMethod]
+        public void TestXRechnungGuidelineIdIsIdenticalInCiiAndUbl()
+        {
+            const string expectedGuidelineId = ">urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0<";
+            InvoiceDescriptor desc = this._InvoiceProvider.CreateInvoice();
+
+            StringAssert.Contains(_saveToString(desc, FacturXVersion.Version23, Profile.XRechnung, FacturXFormats.CII), expectedGuidelineId);
+            StringAssert.Contains(_saveToString(desc, FacturXVersion.Version23, Profile.XRechnung, FacturXFormats.UBL), expectedGuidelineId);
+        } // !TestXRechnungGuidelineIdIsIdenticalInCiiAndUbl()
+
+
+        [TestMethod]
         [DataRow(FacturXVersion.Version20)]
         [DataRow(FacturXVersion.Version23)]
         public void TestLineStatusReasonCodeWithoutStatusCode(FacturXVersion version)

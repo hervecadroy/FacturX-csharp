@@ -89,7 +89,7 @@ namespace FacturX
             #endregion
 
 
-            _Writer.WriteElementString("cbc", "CustomizationID", "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0");
+            _Writer.WriteElementString("cbc", "CustomizationID", Profile.XRechnung.EnumToString(FacturXVersion.Version23));
             _Writer.WriteElementString("cbc", "ProfileID", "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0");
 
             _Writer.WriteElementString("cbc", "ID", this._Descriptor.InvoiceNo); //Rechnungsnummer
