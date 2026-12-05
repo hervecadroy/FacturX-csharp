@@ -1196,7 +1196,8 @@ namespace FacturX.Test
                                                          </ram:EmailURIUniversalCommunication>
                                                        </ram:DefinedTradeContact>
                                                """;
-            StringAssert.Contains(invoiceString, expectedInvoicePart);
+            // Raw string literals take the line endings of the checked-out source file; the writer always emits LF.
+            StringAssert.Contains(invoiceString, expectedInvoicePart.ReplaceLineEndings("\n"));
 
             var loadedInvoice = InvoiceDescriptor.Load(invoiceStream);
 
