@@ -734,6 +734,12 @@ namespace FacturX
         /// Exempt based on 2 of article 283 of the Code Général des Impôts (CGI ; General tax code)
         /// </summary>
         [EnumStringValue("VATEX-FR-AE")]
-        VATEX_FR_AE
+        VATEX_FR_AE,
+
+        /// <summary>
+        /// Exempt based on article 135, section 1 of Council Directive 2006/112/EC
+        /// </summary>
+        [EnumStringValue("VATEX-EU-135-1")]
+        VATEX_EU_135_1
     }
 }
